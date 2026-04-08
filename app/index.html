@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <title>345Movie - Samsung TV</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div id="app">
+        <!-- Loading Screen -->
+        <div id="loadingScreen" class="loading-screen">
+            <div class="loading-logo">345Movie</div>
+            <div class="loading-spinner"></div>
+            <div class="loading-text">Memuat aplikasi...</div>
+        </div>
+
+        <!-- Main Interface -->
+        <div id="mainInterface" class="main-interface hidden">
+            <!-- Header -->
+            <header class="header" id="header">
+                <div class="logo">345Movie</div>
+                <div class="header-controls">
+                    <button id="btnFullscreen" class="header-btn focused" title="Fullscreen">⛶</button>
+                    <button id="btnHelp" class="header-btn" title="Bantuan">?</button>
+                </div>
+            </header>
+
+            <!-- Navigation Menu -->
+            <nav class="nav-menu" id="navMenu">
+                <div class="nav-item focused" data-url="https://345movie.nl/movies" data-section="movies">
+                    <span class="nav-icon">🎬</span>
+                    <span class="nav-text">Movies</span>
+                </div>
+                <div class="nav-item" data-url="https://345movie.nl/tvshows" data-section="tvshows">
+                    <span class="nav-icon">📺</span>
+                    <span class="nav-text">TV Shows</span>
+                </div>
+                <div class="nav-item" data-url="https://345movie.nl/trending" data-section="trending">
+                    <span class="nav-icon">🔥</span>
+                    <span class="nav-text">Trending</span>
+                </div>
+                <div class="nav-item" data-url="https://345movie.nl/latest" data-section="latest">
+                    <span class="nav-icon">🆕</span>
+                    <span class="nav-text">Latest</span>
+                </div>
+            </nav>
+
+            <!-- URL Bar -->
+            <div class="url-bar" id="urlBar">
+                <input type="text" id="urlInput" class="url-input" value="https://345movie.nl/movies" placeholder="Masukkan URL...">
+                <button id="btnGo" class="url-btn">Buka</button>
+                <button id="btnRefresh" class="url-btn">↻</button>
+            </div>
+
+            <!-- WebView Container -->
+            <div class="webview-wrapper" id="webviewWrapper">
+                <iframe 
+                    id="webView" 
+                    src="https://345movie.nl/movies" 
+                    sandbox="allow-same-origin allow-scripts allow-popups allow-forms allow-top-navigation-by-user-activation"
+                    allow="fullscreen; autoplay; encrypted-media"
+                    loading="eager"
+                    importance="high">
+                </iframe>
+                
+                <!-- Loading Overlay -->
+                <div id="pageLoading" class="page-loading hidden">
+                    <div class="page-spinner"></div>
+                    <div class="page-loading-text">Memuat halaman...</div>
+                </div>
+
+                <!-- Error Overlay -->
+                <div id="errorOverlay" class="error-overlay hidden">
+                    <div class="error-icon">⚠️</div>
+                    <div class="error-title">Gagal Memuat Halaman</div>
+                    <div class="error-message">Periksa koneksi internet atau coba URL lain</div>
+                    <button id="btnRetry" class="error-btn">Coba Lagi</button>
+                    <button id="btnBackError" class="error-btn">Kembali</button>
+                </div>
+            </div>
+
+            <!-- Status Bar -->
+            <div class="status-bar" id="statusBar">
+                <span id="statusText">Ready</span>
+                <span id="loadingIndicator" class="loading-indicator hidden">⟳</span>
+            </div>
+        </div>
+
+        <!-- Help Overlay -->
+        <div id="helpOverlay" class="help-overlay hidden">
+            <div class="help-content">
+                <h2>🎮 Panduan Remote Control</h2>
+                <div class="help-grid">
+                    <div class="help-item">
+                        <span class="help-key">⬆⬇⬅➡</span>
+                        <span class="help-desc">Navigasi menu & website</span>
+                    </div>
+                    <div class="help-item">
+                        <span class="help-key">OK / Enter</span>
+                        <span class="help-desc">Pilih / Klik</span>
+                    </div>
+                    <div class="help-item">
+                        <span class="help-key">Back / Return</span>
+                        <span class="help-desc">Kembali / Tutup</span>
+                    </div>
+                    <div class="help-item">
+                        <span class="help-key">🔴 Red</span>
+                        <span class="help-desc">Refresh halaman</span>
+                    </div>
+                    <div class="help-item">
+                        <span class="help-key">🟢 Green</span>
+                        <span class="help-desc">Edit URL</span>
+                    </div>
+                    <div class="help-item">
+                        <span class="help-key">🟡 Yellow</span>
+                        <span class="help-desc">Fullscreen toggle</span>
+                    </div>
+                    <div class="help-item">
+                        <span class="help-key">🔵 Blue</span>
+                        <span class="help-desc">Bantuan ini</span>
+                    </div>
+                    <div class="help-item">
+                        <span class="help-key">Play / Pause</span>
+                        <span class="help-desc">Kontrol video</span>
+                    </div>
+                </div>
+                <button id="btnCloseHelp" class="help-close-btn">Tutup (Back)</button>
+            </div>
+        </div>
+
+        <!-- Exit Confirmation -->
+        <div id="exitConfirm" class="exit-confirm hidden">
+            <div class="exit-content">
+                <h3>Yakin ingin keluar?</h3>
+                <div class="exit-buttons">
+                    <button id="btnExitYes" class="exit-btn focused">Ya</button>
+                    <button id="btnExitNo" class="exit-btn">Tidak</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+    <script src="remote-control.js"></script>
+</body>
+</html>
