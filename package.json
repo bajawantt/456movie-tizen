@@ -1,0 +1,18 @@
+{
+  "name": "345movie-tizen",
+  "version": "2.0.0",
+  "description": "Module streaming 345movie.nl untuk Samsung Smart TV TizenBrew",
+  "main": "app/index.html",
+  "author": "DeWe TV",
+  "license": "MIT",
+  "tizenbrew": {
+    "category": "video",
+    "icon": "icon.png",
+    "description": "Nonton film dari 345movie.nl di Samsung TV"
+  },
+  "keywords": ["tizenbrew", "samsung-tv", "streaming", "345movie", "film"],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/dewetv/345movie-tizen.git"
+  }
+}
